@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki de Redes: Canales de Transmisión (OSI y TCP/IP)</title>
+    <style>
+        :root {
+            --bg-primary: #121824;
+            --bg-secondary: #1a2333;
+            --bg-tertiary: #222f47;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #2e3f5b;
+            --code-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .wiki-nav {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .wiki-nav h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .wiki-nav ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        .wiki-nav li {
+            margin-bottom: 10px;
+        }
+
+        .wiki-nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .wiki-nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+            text-align: justify;
+        }
+
+        ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--text-main);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 25px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-primary);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--bg-tertiary);
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .note-box {
+            background-color: rgba(6, 182, 212, 0.1);
+            border-left: 4px solid var(--accent-cyan);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+        }
+
+        .note-box p {
+            margin-bottom: 0;
+            color: #e2e8f0;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📡 Wiki de Redes: El Canal de Transmisión</h1>
+        <p>Modelos de Referencia OSI y TCP/IP en la Infraestructura Física</p>
+    </header>
+
+    <div class="container">
+        
+        <nav class="wiki-nav">
+            <h2>📑 Tabla de Contenidos</h2>
+            <ul>
+                <li><a href="#introduccion">1. Introducción al Canal de Transmisión</a></li>
+                <li><a href="#modelo-osi">2. El Canal de Transmisión en el Modelo OSI</a></li>
+                <li><a href="#modelo-tcpip">3. El Canal de Transmisión en el Modelo TCP/IP</a></li>
+                <li><a href="#comparativa">4. Tabla Comparativa e Interacción de Capas</a></li>
+                <li><a href="#medios">5. Medios de Transmisión Comunes</a></li>
+            </ul>
+        </nav>
+
+        <section id="introduccion">
+            <h2>1. Introducción al Canal de Transmisión</h2>
+            <p>Un <strong>canal de transmisión</strong> es el medio físico o inalámbrico a través del cual un emisor y un receptor intercambian información en forma de señales electromagnéticas, ópticas o radioeléctricas. Es la infraestructura base sobre la cual opera cualquier red de datos.</p>
+            <p>Para que la información abstracta producida por el software (como un archivo o una página web) sea inyectada con éxito en el canal, los datos deben experimentar transformaciones sucesivas a través de las capas de red, pasando de bits puros (0 y 1) a magnitudes físicas medibles según el medio empleado.</p>
+        </section>
+
+        <section id="modelo-osi">
+            <h2>2. El Canal de Transmisión en el Modelo OSI</h2>
+            <p>En el modelo de referencia de 7 capas <strong>OSI (Open Systems Interconnection)</strong>, el canal de transmisión se sitúa por debajo del hardware físico propiamente dicho. Su administración directa se gestiona en las dos capas inferiores:</p>
+            
+            <h3>🔹 Capa 1: Capa Física (Physical Layer)</h3>
+            <p>Es la encargada de la transmisión de bits puros sobre el canal. Define todas las especificaciones eléctricas, mecánicas y funcionales del hardware:</p>
+            <ul>
+                <li>Codificación de señales (voltajes para cobre, pulsos lumínicos para fibra óptica, ondas para Wi-Fi).</li>
+                <li>Velocidad de transmisión (tasa de bits) y sincronización a nivel de bit.</li>
+                <li>Características de los conectores y topología física de la red.</li>
+            </ul>
+
+            <h3>🔹 Capa 2: Capa de Enlace de Datos (Data Link Layer)</h3>
+            <p>Esta capa toma el canal físico y lo convierte en un enlace confiable y libre de errores de transmisión para la capa superior (Red):</p>
+            <ul>
+                <li>Estructura los bits entrantes o salientes del canal en unidades lógicas llamadas <strong>Tramas (Frames)</strong>.</li>
+                <li><strong>Control de acceso al medio (MAC):</strong> Regula el uso ordenado del canal físico para prevenir colisiones cuando varios dispositivos intentan transmitir al mismo tiempo.</li>
+                <li>Direccionamiento físico mediante el uso de direcciones MAC.</li>
+            </ul>
+        </section>
+
+        <section id="modelo-tcpip">
+            <h2>3. El Canal de Transmisión en el Modelo TCP/IP</h2>
+            <p>El modelo <strong>TCP/IP</strong> posee un enfoque más pragmático y orientado a la implementación en sistemas operativos reales. Para simplificar la arquitectura, este modelo condensa las funciones de hardware en una sola capa base:</p>
+            
+            <h3>🔹 Capa de Acceso al Medio / Red (Network Access Layer)</h3>
+            <p>Equivale a la fusión de las capas Física y de Enlace del modelo OSI. Interfaza de forma directa el software del sistema operativo (drivers) con el canal físico:</p>
+            <ul>
+                <li>Contiene los protocolos encargados de encapsular los paquetes IP en tramas de hardware nativas (como Ethernet o Wi-Fi).</li>
+                <li>Se encarga tanto del mapeo de direcciones IP a físicas (como el protocolo ARP) como de la conversión final a señales eléctricas o de radio que fluyen por el canal conductor.</li>
+            </ul>
+        </section>
+
+        <section id="comparativa">
+            <h2>4. Tabla Comparativa e Interacción de Capas</h2>
+            <p>A continuación se describe cómo interactúan ambos modelos de referencia al aproximarse al canal de transmisión:</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Modelo OSI (Capas 1 y 2)</th>
+                            <th>Modelo TCP/IP (Capa de Acceso)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Unidad de Datos (PDU)</strong></td>
+                            <td>Bits (Física) / Tramas (Enlace)</td>
+                            <td>Tramas / Bits de Hardware</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Enfoque de Diseño</strong></td>
+                            <td>Separación estricta entre señal física y control lógico de errores.</td>
+                            <td>Enfoque funcional unificado; el driver maneja tanto el enlace como la interfaz física.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Protocolos / Estándares</strong></td>
+                            <td>IEEE 802.3 (Ethernet), HDLC, IEEE 802.11</td>
+                            <td>Ethernet, Wi-Fi, PPP, DSL, Token Ring</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="medios">
+            <h2>5. Medios de Transmisión Comunes</h2>
+            <p>Representan la naturaleza tangible del canal de transmisión de datos:</p>
+            <ul>
+                <li><strong>Medios Guiados (Con cable):</strong>
+                    <ul>
+                        <li><em>Par Trenzado (UTP/STP):</em> Utilizado masivamente en redes LAN cableadas locales bajo el estándar Ethernet.</li>
+                        <li><em>Fibra Óptica:</em> Conduce la información en forma de pulsos de luz. Ofrece las mayores tasas de ancho de banda y es inmune a interferencias electromagnéticas.</li>
+                    </ul>
+                </li>
+                <li><strong>Medios No Guiados (Inalámbricos):</strong>
+                    <ul>
+                        <li><em>Radiofrecuencia / Microondas:</em> El aire y el espacio vacío actúan como canal de transmisión mediante antenas (ej. Wi-Fi, Bluetooth, redes Celulares, enlaces Satelitales).</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="note-box">
+                <p>📌 <strong>Nota técnica de administración:</strong> Esta wiki constituye un recurso abierto y modular. Para añadir nuevos estándares de canales ópticos o configuraciones físicas, conserve la nomenclatura de etiquetas semánticas y consulte la guía de estilo interna.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wiki de Arquitectura de Redes e Informática. Desarrollado para despliegue continuo.</p>
+    </footer>
+
+</body>
+</html>
